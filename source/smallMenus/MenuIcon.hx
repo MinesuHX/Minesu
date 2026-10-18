@@ -88,7 +88,7 @@ var gameConfig = haxe.Json.parse("{}");
 				switch type{
 					// Dissapear, assumes that the icon sprite has been made fully visible already.
 					case 0:{
-								FlxTween.tween(icon, {alpha: 0.01}, 0.65, {ease: FlxEase.expoInOut});
+								FlxTween.tween(icon, {alpha: 0.01}, 0.5, {ease: FlxEase.expoInOut});
 								FlxTween.tween(border, {alpha: 0.01}, 0.5, {ease: FlxEase.expoInOut});
 								// The reason the border gets tweened as well is since the icon variable is the focus part being clipped onto the "decorator" as one sprite. But the border is a seperate sprite, so that has to be tweened as well.
 								//I could make the border and icon sprite into another combined/clipped sprite, but that would be too much work.
@@ -97,7 +97,7 @@ var gameConfig = haxe.Json.parse("{}");
 					}
 					// Summon, assumes that the icon sprite has been created already with an alpha of 0.01.
 					case 1:{
-							FlxTween.tween(icon, {alpha: 1}, 0.65, {ease: FlxEase.expoInOut});
+							FlxTween.tween(icon, {alpha: 1}, 0.5, {ease: FlxEase.expoInOut});
 							FlxTween.tween(border, {alpha: 1}, 0.5, {ease: FlxEase.expoInOut});
 							isVisible = true;
 							currentStatus = "visible";
