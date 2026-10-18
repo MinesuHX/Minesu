@@ -200,7 +200,7 @@ var changeValue:Int; // for one function just so i can reference it omg
 			add(backgroundHome);
 
 			backgroundSetting = new FlxSprite();
-			backgroundSetting.loadGraphic("assets/images/backgrounds/Home_Light.png");
+			backgroundSetting.loadGraphic("assets/images/backgrounds/Settings_Light.png");
 			backgroundSetting.screenCenter();
 			backgroundSetting.alpha = 0.01;
 			add(backgroundSetting);
@@ -273,7 +273,22 @@ var changeValue:Int; // for one function just so i can reference it omg
 						//case 1: //HomeMesu.closeSub();
 						case 2: openSubState(new SettingsArea());
 					}
+
+					if (menuTab != 0){
+						trace("This is not the first option.");
+					}
+					if (menuTab != 1){
+						trace("This is not the second option.");
+					}
+					if (menuTab != 2){
+						trace("This is not the third option.");
+					}
+					if (menuTab != 3){
+						trace("This is not the fourth option.");
+					}
 				}
+
+				
 
 	}
 
