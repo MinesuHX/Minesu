@@ -6,6 +6,13 @@ import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.group.FlxSpriteGroup;
 import smallMenus.MenuIcon;
 
+
+import GlobalVariables.*;
+
+
+// For the bar variables.
+//import Menu;
+
 class HomeMesu extends FlxSubState
 {
 
@@ -22,6 +29,12 @@ var menuArrange:Array<String>;
 var layout_xPosition_Before_Recount:Int = 0; // if position needed in the layout is larger than the amount of columns then it should wrap back to 0 by adding the column amount fo this variable and subtracting the position of an entry and this to get a position in the horizPositions' var and verticPositions too somehow
 var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry or in conjunction with the other, but I don't know.
 
+// Bottom Menu Bar
+		var systemBar:FlxSprite;
+		var barText:FlxText;
+		var defaultBarText:String = "Use your inputs to traverse! (WIP)";
+		var currentBarText:String;
+
 	public function new()
 	{
 		super();
@@ -34,7 +47,7 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 		// Old body folder position: 143, 288
 		// New body folder position: 112, 326
 		// Estimated Difference: back 31, down 38, not 162
-		// Reasoning: Aligns with the Windows 8.1 start screen (2nd row for the 1st row of these icons.)
+		// Reasoning: Aligns with the Windows 8.1 start screen at 1080p, showing less tiles(2nd row for the 1st row of these icons.)
 		// Notice: the icons will use a temporary method of aligning them to the new positions. Please replace asap!
 
 		//menuArrange:new(string);
@@ -42,7 +55,7 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 		columns = horizPositions.length;
 		rows = verticPositions.length;
 
-		/*var deg:FlxText;
+			/*var deg:FlxText;
 				deg = new FlxText((FlxG.width - 600), 156, 500); // x, y, width
 				deg.text = "Layout:" + haxe.Json.stringify(menuArrange); // Very convinient...
 				//deg.text = "Extra Placeholder";
@@ -78,6 +91,27 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 				}
 
 				add (curMadeSelectionIcons);
+
+
+					systemBar = new FlxSprite();
+					systemBar.loadGraphic("assets/images/bottom_bar.png");
+					systemBar.scale.x = FlxG.width; // (This is good since the bar is a one pixel wide graphic.)
+					systemBar.antialiasing = false;
+					systemBar.updateHitbox();
+					systemBar.screenCenter(X);
+					systemBar.y = FlxG.height;
+
+					barText = new FlxText(564, 1034, FlxG.width - 50); // x, y, width, replace Y-axis with a value based off of the distance in height.
+					barText.text = Menu.nameTitle;
+					barText.setFormat(GlobalVariables.defaultFont, 24, GlobalVariables.mainColor);
+					barText.screenCenter(X);
+					barText.antialiasing = true;
+					barText.alignment = CENTER;
+					barText.updateHitbox();
+					barText.text = defaultBarText;
+
+				add(systemBar);
+				add(barText);
 
 	}
 
@@ -141,4 +175,23 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 				}
 			}
 	}
+
+	function enterBar(){
+
+		// Bar summon.
+				FlxTween.tween(systemBar, { y: (FlxG.height  - systemBar.height) }, 1, {
+						type: FlxTweenType.ONESHOT,
+						ease: FlxEase.cubeOut
+						//onComplete: {trace(systemBar.y)}
+				});
+						systemBar.updateHitbox();
+
+				FlxTween.tween(barText, { y: (FlxG.height  - barText.height) }, 1, {
+						type: FlxTweenType.ONESHOT,
+						ease: FlxEase.cubeOut
+						//onComplete: {trace(barText.y)}
+				});
+
+	}
+
 }

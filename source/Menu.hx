@@ -13,6 +13,9 @@ import flixel.group.FlxGroup.FlxTypedGroup; // For menu buttons.
 import smallMenus.*;
 import flixel.FlxSubState;
 
+import GlobalVariables.*;
+
+
 // FlxTween and FlxTimer have been moved to import.hx
 
 class Menu extends FlxState
@@ -24,13 +27,13 @@ class Menu extends FlxState
 		var backgroundDots:FlxSprite; // Wallpaper
 
 // Text
-		var defaultFont:String = "FOT-RodinBokutohPro-B.otf";
+		//var defFont:String = "FOT-RodinBokutohPro-B.otf";
 		var mainColor:Int = 0xff403a46;
 
 // Top Text
 		var mainText:FlxText;
 		var statisticsText:FlxText;
-		var nameTitle:String = "Home Mesu";
+		public static var nameTitle:String = "Home Mesu";
 
 // Date & Time
 		var currentDate:String;
@@ -49,16 +52,18 @@ class Menu extends FlxState
 // Menu Body
 		var menuBody:FlxSprite;
 
-// Bottom Menu Bar
-		var systemBar:FlxSprite;
-		var barText:FlxText;
-		var defaultBarText:String = "Use your inputs to traverse! (WIP)";
-		var currentBarText:String;
+// // Bottom Menu Bar
+// 		var systemBar:FlxSprite;
+// 		var barText:FlxText;
+// 		var defaultBarText:String = "Use your inputs to traverse! (WIP)";
+// 		var currentBarText:String;
 
 var tsp:FlxText; // Status text. Temporary.
 var canSwitchTabs:Bool = true;
 var menuTab:Int = 0; // 0 is the new 1, so when the variable is 4 then it should be 3, or wrap around to 0.
 var changeValue:Int; // for one function just so i can reference it omg
+
+public static var defFont:String;
 
 	override public function create()
 	{
@@ -68,11 +73,12 @@ var changeValue:Int; // for one function just so i can reference it omg
 		createWallpaper();
 		lime.app.Application.current.window.opacity = 0;
 		FlxTween.tween(lime.app.Application.current.window, {opacity: 1}, 0.5, {type: FlxTweenType.ONESHOT, ease: FlxEase.cubeOut});
-		currentBarText = defaultBarText;
+		//currentBarText = defaultBarText;
+		defFont = GlobalVariables.defaultFont;
 
 		mainText = new FlxText(115, 54, 500); // x, y, width
 		mainText.text = nameTitle;
-		mainText.setFormat(defaultFont, 52, mainColor);
+		mainText.setFormat(defFont, 52, mainColor);
 		mainText.antialiasing = true;
 		mainText.updateHitbox();
 		add(mainText);
@@ -90,7 +96,7 @@ var changeValue:Int; // for one function just so i can reference it omg
 
 		statisticsText = new FlxText(1800, 67, 500); // x, y, width
 		statisticsText.text = "____";
-		statisticsText.setFormat(defaultFont, 24, mainColor, RIGHT);
+		statisticsText.setFormat(defFont, 24, mainColor, RIGHT);
 		statisticsText.x = (1920 - 119 + 3) - statisticsText.width; // Should work with custom screen resolutions when the time comes for that.
 		statisticsText.antialiasing = true;
 		statisticsText.updateHitbox();
@@ -133,35 +139,7 @@ var changeValue:Int; // for one function just so i can reference it omg
 				tsp.updateHitbox();
 				add(tsp);
 
-				systemBar = new FlxSprite();
-				systemBar.loadGraphic("assets/images/bottom_bar.png");
-				systemBar.scale.x = FlxG.width; // (This is good since the bar is a one pixel wide graphic.)
-				systemBar.antialiasing = false;
-				systemBar.updateHitbox();
-				systemBar.screenCenter(X);
-				systemBar.y = FlxG.height;
 
-				// Bar summon.
-				FlxTween.tween(systemBar, { y: (FlxG.height  - systemBar.height) }, 1, {
-						type: FlxTweenType.ONESHOT,
-						ease: FlxEase.cubeOut
-						//onComplete: {trace(systemBar.y)}
-				});
-						systemBar.updateHitbox();
-
-				barText = new FlxText(564, 1034, FlxG.width - 50); // x, y, width, replace Y-axis with a value based off of the distance in height.
-				barText.text = nameTitle;
-				barText.setFormat(defaultFont, 24, mainColor);
-				barText.screenCenter(X);
-				barText.antialiasing = true;
-				barText.alignment = CENTER;
-				barText.updateHitbox();
-				barText.text = defaultBarText;
-				FlxTween.tween(barText, { y: (FlxG.height  - barText.height) }, 1, {
-						type: FlxTweenType.ONESHOT,
-						ease: FlxEase.cubeOut
-						//onComplete: {trace(barText.y)}
-				});
 
 		// {x:staTextNeed, alpha: 1}
 
@@ -187,8 +165,7 @@ var changeValue:Int; // for one function just so i can reference it omg
 		}
 		pageSwitch(0, false);
 
-		add(systemBar);
-		add(barText);
+
 
 	}
 
@@ -274,20 +251,7 @@ var changeValue:Int; // for one function just so i can reference it omg
 						case 2: openSubState(new SettingsArea());
 					}
 
-					if (menuTab != 0){
-						trace("This is not the first option.");
-						HomeMesu.smoothExit();
-						trace("Smooth exit?");
-					}
-					if (menuTab != 1){
-						trace("This is not the second option.");
-					}
-					if (menuTab != 2){
-						trace("This is not the third option.");
-					}
-					if (menuTab != 3){
-						trace("This is not the fourth option.");
-					}
+					//if (menuTab != 0){ trace("This is not the first option."); //HomeMesu.smoothExit(); trace("Smooth exit?"); } if (menuTab != 1){ trace("This is not the second option."); } if (menuTab != 2){ trace("This is not the third option."); } if (menuTab != 3){ trace("This is not the fourth option."); } // I accidentally turned this into a one liner.
 				}
 
 				

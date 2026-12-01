@@ -13,3 +13,6 @@ import flixel.tweens.FlxEase;
 /* For sprite-loading and a bit more.*/
 import flixel.FlxG;
 import flixel.FlxSprite;
+
+// For global variables to be imported. I don't think this works however.
+import GlobalVariables.*;
