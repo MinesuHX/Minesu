@@ -241,7 +241,7 @@ var changeValue:Int; // for one function just so i can reference it omg
 	}
 
 
-	function pageSwitch(changeValue:Int, funcReload:Bool = false){ // funcReload does not do anything other than serving as an identifier as to if the function reran itself.
+	public function pageSwitch(changeValue:Int, funcReload:Bool = false){ // funcReload does not do anything other than serving as an identifier as to if the function reran itself.
 	menuPrimaryButtons.members[menuTab].animation.play("idle");
 	tsp.text = "Current Tab: " + menuTab + ", Intended Tab: " + menuEntries[menuTab] ;
 
@@ -276,6 +276,8 @@ var changeValue:Int; // for one function just so i can reference it omg
 
 					if (menuTab != 0){
 						trace("This is not the first option.");
+						HomeMesu.smoothExit();
+						trace("Smooth exit?");
 					}
 					if (menuTab != 1){
 						trace("This is not the second option.");

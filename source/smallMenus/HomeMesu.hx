@@ -109,9 +109,8 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 
 	}
 
-	private function closeSub():Void
-	{
-				for (i in 0...menuArrange.length){
+	public function smoothExit(){
+		for (i in 0...menuArrange.length){
 
 					var currentIndex:Int;
 					currentIndex = menuArrange.indexOf(menuArrange[i]);
@@ -120,6 +119,13 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 					}
 				}
 
+		close(); // The code from the closeSub function.
+		//closeSub();
+
+	}
+
+	private  function closeSub():Void
+	{
 		close();
 	}
 

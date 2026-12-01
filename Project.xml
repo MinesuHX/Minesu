@@ -16,7 +16,7 @@
 	<!-- ____________________________ Window Settings ___________________________ -->
 
 	<!--These window settings apply to all targets-->
-			<window width="1280" height="720" fps="60" background="#0000FF" hardware="true" vsync="false" /> 	<!-- While the app is designed for 1080p, it's set to 720p for non-fullscreen users. -->
+			<window width="1280" height="720" fps="60" background="#0000FF" hardware="true" vsync="false" /> 	<!-- While the app is designed for 1080p, it's set to 720p for non-fullscreen users. However, setting it to be 1080p by putting it into fullscreen (such as doing ctrl + enter) then it will be in its full resolution!-->
 	<!--Desktop-specific-->
 			<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" />
 
@@ -93,6 +93,7 @@
 	<!-- _________________________________ Custom _______________________________ -->
 
 	<!--Default Icons-->
+	<!-- Todo: rewrite this to where it isn't a smoking pile of garbage. -->
 
 	<icon path="assets/system/images/icons/Logo-v2-Final.png" unless="mac"/>
 
