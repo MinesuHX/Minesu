@@ -44,27 +44,10 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 	{
 		super.create();
 
-		// Old body folder position: 143, 288
-		// New body folder position: 112, 326
-		// Estimated Difference: back 31, down 38, not 162
-		// Reasoning: Aligns with the Windows 8.1 start screen at 1080p, showing less tiles(2nd row for the 1st row of these icons.)
-		// Notice: the icons will use a temporary method of aligning them to the new positions. Please replace asap!
-
 		//menuArrange:new(string);
 		menuArrange = homeLayout.arrangement;
 		columns = horizPositions.length;
 		rows = verticPositions.length;
-
-			/*var deg:FlxText;
-				deg = new FlxText((FlxG.width - 600), 156, 500); // x, y, width
-				deg.text = "Layout:" + haxe.Json.stringify(menuArrange); // Very convinient...
-				//deg.text = "Extra Placeholder";
-				trace("Arrangement: " + haxe.Json.stringify(menuArrange));
-				//trace("Note: " + homeLayout.note);
-				deg.setFormat("FOT-RodinBokutohPro-B.otf", 25, 0xff403a46);
-				deg.antialiasing = true;
-				deg.updateHitbox();
-				add(deg);*/
 
 			curMadeSelectionIcons = new FlxTypedGroup<MenuIcon>();
 			makeBlankSpaces();
@@ -79,11 +62,9 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 					currentIndex = menuArrange.indexOf(menuArrange[i]);
 
 					xPos = horizPositions[Std.int(currentIndex % columns) ];
-					//yPos = verticPositions[ 0 - Std.int(columns / currentIndex))]; // Old yPos Math.s
 					yPos = verticPositions[ Math.floor(currentIndex / columns)  ];
 
 					testPoop = new MenuIcon( xPos - 31, yPos + 38,	menuArrange[i]);
-					//trace("Old Trace -- Index: " + currentIndex + ", X: " + xPos + ", Y: " + yPos);
 					curMadeSelectionIcons.add(testPoop);
 					if (curMadeSelectionIcons.members[i].isVisible == false){
 						curMadeSelectionIcons.members[i].animate(1);
@@ -153,15 +134,7 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 					}
 				}
 
-		close(); // The code from the closeSub function.
-		//closeSub();
-
-	}
-
-	private  function closeSub():Void
-	{
 		close();
-	}
 
 	function makeBlankSpaces(){ // Note: I wonder if I could put this into the MenuIcon place.
 		for (h in 0...verticPositions.length){
@@ -181,16 +154,12 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 		// Bar summon.
 				FlxTween.tween(systemBar, { y: (FlxG.height  - systemBar.height) }, 1, {
 						type: FlxTweenType.ONESHOT,
-						ease: FlxEase.cubeOut
-						//onComplete: {trace(systemBar.y)}
-				});
+						ease: FlxEase.cubeOut	});
 						systemBar.updateHitbox();
 
 				FlxTween.tween(barText, { y: (FlxG.height  - barText.height) }, 1, {
 						type: FlxTweenType.ONESHOT,
-						ease: FlxEase.cubeOut
-						//onComplete: {trace(barText.y)}
-				});
+						ease: FlxEase.cubeOut});
 
 	}
 

@@ -14,5 +14,5 @@ import flixel.tweens.FlxEase;
 import flixel.FlxG;
 import flixel.FlxSprite;
 
-// For global variables to be imported. I don't think this works however.
-import GlobalVariables.*;
+/* For global variables to be imported. */
+import GlobalVariables.*; // I saw somebody do the .* for a similar global variable method, so I decided to do the same *just to be safe.*
