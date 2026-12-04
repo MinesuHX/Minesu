@@ -254,8 +254,6 @@ public static var defFont:String;
 					//if (menuTab != 0){ trace("This is not the first option."); //HomeMesu.smoothExit(); trace("Smooth exit?"); } if (menuTab != 1){ trace("This is not the second option."); } if (menuTab != 2){ trace("This is not the third option."); } if (menuTab != 3){ trace("This is not the fourth option."); } // I accidentally turned this into a one liner.
 				}
 
-				
-
 	}
 
 
@@ -263,7 +261,6 @@ public static var defFont:String;
 		var now = Date.now();
 		var curDate = DateTools;
 		var formattedTime:String;
-
 			/* https://www.geeksforgeeks.org/python/python-strftime-function/ */
 			formattedTime = (DateTools.format(now, "%A %m/%d -%l:%M %p"));
 			//trace(formattedTime);
@@ -272,10 +269,9 @@ public static var defFont:String;
 				"\nDebug Build" + // I'd make this a one-liner, but I'd get a weird error if I did.
 			#end
 			" ";
-
     }
 
-    function padZero(s:String):String {
+    function padZero(s:String):String {  // Why do I feel this was from somewhere?
 		return (s.length == 1) ? "0" + s : s;
 	}
 

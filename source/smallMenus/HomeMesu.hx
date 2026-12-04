@@ -94,6 +94,8 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 				add(systemBar);
 				add(barText);
 
+				enterBar();
+
 	}
 
 	override function update(elapsed:Float){
@@ -135,6 +137,7 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 				}
 
 		close();
+	}
 
 	function makeBlankSpaces(){ // Note: I wonder if I could put this into the MenuIcon place.
 		for (h in 0...verticPositions.length){
@@ -151,13 +154,13 @@ var layout_yPosition_Before_Recount:Int = 0; // I think I'll use this simialry o
 
 	function enterBar(){
 
-		// Bar summon.
-				FlxTween.tween(systemBar, { y: (FlxG.height  - systemBar.height) }, 1, {
+		// Bar summoning code.
+			FlxTween.tween(systemBar, { y: (FlxG.height  - systemBar.height) }, 1, {
 						type: FlxTweenType.ONESHOT,
 						ease: FlxEase.cubeOut	});
 						systemBar.updateHitbox();
 
-				FlxTween.tween(barText, { y: (FlxG.height  - barText.height) }, 1, {
+				FlxTween.tween(barText, { y: (FlxG.height  - (barText.height * 2)) }, 1, {
 						type: FlxTweenType.ONESHOT,
 						ease: FlxEase.cubeOut});
 

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<project xmlns="http://lime.openfl.org/project/1.0.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd">
+<project xmlns="http://lime.openfl.org/project/1.0.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd">
 
 	<!-- _________________________ Application Settings _________________________ -->
 
@@ -24,7 +23,7 @@
 			<!-- Modified example config. -->
 	<!--HTML5-specific-->
 	<window if="html5" resizable="false"> <!-- Supporting HTML would require too much code to be removed or rewritten for a fraction of the utility. -->
-			<log error="This software is incompatible with HTML5." />
+			<error value3="This software is incompatible with HTML5." />
 	</window>
 
 	<!--Mobile-specific-->
@@ -106,5 +105,6 @@
 		<icon path="assets/system/images/icons/macOS Icon New - Debug.png" if="mac"/>
 	</section>
 
+	<prebuild haxe="Version.hx"/>
 
 </project>
