@@ -105,6 +105,4 @@
 		<icon path="assets/system/images/icons/macOS Icon New - Debug.png" if="mac"/>
 	</section>
 
-	<prebuild haxe="Version.hx"/>
-
 </project>

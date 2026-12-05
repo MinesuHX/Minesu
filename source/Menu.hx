@@ -165,8 +165,6 @@ public static var defFont:String;
 		}
 		pageSwitch(0, false);
 
-
-
 	}
 
 	function createWallpaper(){
