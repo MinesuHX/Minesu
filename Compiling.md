@@ -28,7 +28,7 @@ The average computer should be powerful enough to compile Minesu at a reasonable
 
 To start, open your terminal.
 - On Windows, it's under "Windows System" as "Command Prompt" in the Start Menu.
-    - ![Windows Compilation Requirements](documentation/Visual Studio Requirements for Windows Compilation.png)
+    - ![WindowsCompilationRequirements](https://raw.githubusercontent.com/MinesuHX/Minesu/refs/heads/main/documentation/Visual%20Studio%20Requirements%20for%20Windows%20Compilation.png "Windows Compilation Requirements")
 - On macOS, it should be under "Utilities" as simply "Terminal.app"
 - Linux distros have many different types of terminal apps, so I shouldn't have to explain that here as most Linux users should know how to do that.
 
