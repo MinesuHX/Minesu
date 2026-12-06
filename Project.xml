@@ -20,16 +20,15 @@
 			<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" />
 
 
-			<!-- Modified example config. -->
-	<!--HTML5-specific-->
-	<window if="html5" resizable="false"> <!-- Supporting HTML would require too much code to be removed or rewritten for a fraction of the utility. -->
-			<error value3="This software is incompatible with HTML5." />
-	</window>
-
-	<!--Mobile-specific-->
-	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0">
-			<log warn="This software is not intended to be compiled for mobile devices. Issues discovered will not be adressed. Run at your own risk." />
-	</window>
+	<!-- Modified example config. -->
+		<!--HTML5-specific-->
+			<window if="html5" resizable="false"> <!-- Supporting HTML would require too much code to be removed or rewritten for a fraction of the utility. -->
+					<error value3="This software is incompatible with HTML5." />
+			</window>
+		<!--Mobile-specific-->
+			<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0">
+					<log warn="This software is not intended to be compiled for mobile devices. Issues discovered will not be adressed. Run at your own risk." />
+			</window>
 
 	<!-- _____________________________ Path Settings ____________________________ -->
 
@@ -43,6 +42,7 @@
 	<haxelib name="flixel" />
 	<haxelib name="haxeui-core"/>
 	<haxelib name="haxeui-flixel"/> <!-- Options menu stuff, might also be used for when creating things. -->
+	<!-- Experimental! -->
 
 	<!--In case you want to use the addons package-->
 	<!--<haxelib name="flixel-addons" />-->
@@ -51,6 +51,9 @@
 	<!--<haxelib name="flixel-ui" />-->
 
 	<!-- ______________________________ Haxedefines _____________________________ -->
+
+	<haxedef name="EXPERIMENTAL_CONTENT" if="exp windows"/> <!-- lime test windows -debug -Dexp // The haxelib this uses only works on native.-->
+	<!--<haxedef name="DEBUG_TEXT" if="debug  ebtext"/>--> <!-- lime test hl -debug -Debtext -->
 
 	<!--Remove the legacy health system-->
 	<haxedef name="FLX_NO_HEALTH" />

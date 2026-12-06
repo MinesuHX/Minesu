@@ -15,6 +15,10 @@ import haxe.ui.Toolkit;
 		import haxe.io.Path;
 	#end
 
+#if EXPERIMENTAL_CONTENT
+
+#end
+
 class Main extends Sprite
 {
 	public function new()
@@ -39,5 +43,14 @@ class Main extends Sprite
 
 				}
 			#end
+
+			#if EXPERIMENTAL_CONTENT
+			var iconPath:String = "assets/system/images/icons/Logo-v2-Final.png";
+
+			#end
+	}
+
+	function openApplication(){
+		trace("This does nothing!");
 	}
 }

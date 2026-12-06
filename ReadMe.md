@@ -41,36 +41,7 @@ Tested on:
 - Web/HTML5/JS - Lots of the code here calls on system functions, in which the compiler will not compile the software for this platform.
     
 ## Building the Software
-#### Requirements:
-- [Haxe](https://haxe.org/download/)
-- [HaxeFlixel](https://haxeflixel.com/documentation/install-haxeflixel/)
-
-As HaxeFlixel is a haxelib, you can easily type: `haxelib install haxeflixel` to install it. It also installs its own required libraries (such as `lime` and `openfl` so you don't have to!)
-
-
-### Compiling
-In addition, the average computer should be able to compile it (Minesu), granted the computer can run at a decent speed and has close to no apps open.
-
-To do so, open your default command prompt and type in:
-
-`lime test sys`
-
-Replace `sys` with your platform of choice, such as:
-- `windows` for Windows
-- `linux` for Linux deriatives. Best to be performed on an Ubuntu-based distro.
-- `mac` or `macOS` for users with a Mac machine.
-- `hl` for those willing to compile to Hashlink, which compiles very fast but has it's small issues.
-
-***This is to be done after all the requirements are met!*** 
-
-
-##### System Specific
-Windows requires a version of Microsoft Visual Studio to compile HaxeFlixel software easily as far as I know. Visual Studio Community 2019 yields the best results. I may consider seeing if there's a way to get other compilers working.
-
-Linux has no specific requirements, just ensure you have a compatible version of Haxe installed already.
-
-macOS may require "xcode-tools" (or whatever it's called) for compiling, but I do not know if they're required. Also unless old versions of Haxe are used, you cannot compile using macOS 10.12 or earlier. However there is a non-zero chance that the software can run on macOS 10.12 or earlier.
-
+Moved to [Compiling.MD](compiling.md)!
 
 ## To-Do's :poodle:
 ### High Priority

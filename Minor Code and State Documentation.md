@@ -1,6 +1,6 @@
 # Code Documentation
 ## Notice
-This exists for code that may need documenting. This will be expanded upon
+This exists for code that may need documenting. This will be expanded upon. But currently it's slightly outdated.
 
 ## Code
 ### Submenus
