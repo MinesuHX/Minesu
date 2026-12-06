@@ -40,15 +40,11 @@
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<haxelib name="flixel" />
-	<haxelib name="haxeui-core"/>
-	<haxelib name="haxeui-flixel"/> <!-- Options menu stuff, might also be used for when creating things. -->
-	<!-- Experimental! -->
+	<haxelib name="haxeui-core"/> <!-- HaxeUI is the library used for developing the settings menu and more. -->
+	<haxelib name="haxeui-flixel"/>
 
 	<!--In case you want to use the addons package-->
 	<!--<haxelib name="flixel-addons" />-->
-
-	<!--In case you want to use the ui package-->
-	<!--<haxelib name="flixel-ui" />-->
 
 	<!-- ______________________________ Haxedefines _____________________________ -->
 
@@ -70,7 +66,8 @@
 	<!--Optimise inputs, be careful you will get null errors if you don't use conditionals in your game-->
 	<haxedef name="FLX_NO_MOUSE" if="mobile" />
 	<haxedef name="FLX_NO_KEYBOARD" if="mobile" />
-	<haxedef name="FLX_NO_TOUCH" if="desktop" />
+	<haxedef name="FLX_NO_TOUCH" if="desktop" /> <!-- I wonder if this can be removed due to laptops and touch-screen monitors existing... -->
+
 	<!--<haxedef name="FLX_NO_GAMEPAD" />-->
 
 	<!--Disable the Flixel core sound tray-->
@@ -95,17 +92,21 @@
 	<!-- _________________________________ Custom _______________________________ -->
 
 	<!--Default Icons-->
-	<!-- Todo: rewrite this to where it isn't a smoking pile of garbage. -->
-
-	<icon path="assets/system/images/icons/Logo-v2-Final.png" unless="mac"/>
+		<!-- Todo: remake the macOS icons to better fit macOS 18, 26, and maybe 27. -->
 
 	<section unless="debug">
-		<icon path="assets/system/images/icons/macOS Icon.png" if="mac" unless="debug"/>
+		<icon if="mac" path="assets/system/images/icons/macOS Icon.png"/>
+		<icon path="assets/system/images/icons/Logo-v2-Final.png" unless="mac"/>
 	</section>
-	<section if="debug || hl">
+
+	<!-- Debug icon for macOS. -->
+	<section if="debug">
 		<echo value="You are compiling with debug mode. Proceed with caution!" />
-		<!--Debug Icons.-->
 		<icon path="assets/system/images/icons/macOS Icon New - Debug.png" if="mac"/>
+	</section>
+
+	<echo if="hl" value="You are compiling under Hashlink. If you experience crashes, then compile natively and see if it occurs there. Thank you!"/>
+
 	</section>
 
 </project>

@@ -1,0 +1,90 @@
+<vbox style="padding: 15px;">
+
+    <tabview id="tv1" text="TabView" width="900" height="809" >
+        <!--<vbox text="Page" width="100%" height="100%" icon="haxeui-core/styles/default/haxeui_tiny.png">
+                <button text="Page 1" />
+        </vbox>-->
+        <vbox text="Home Screen" id="tabStart">
+        <section-header text="Primary Text"/>
+            <hbox>
+                <switch text="Display Primary Text" selected="true" disabled="true"/> <label text="(The text on the top-left of the screen.)" verticalAlign="center" disabled="true"></label>
+            </hbox>
+            <checkbox text="Change Label on Menu Change" selected="true" disabled="true"/>
+        <section-header text="Info Text"/>
+                <switch text="Display Info Text" selected="true" onchange="" />
+                <checkbox text="Display Current Date" selected="true" disabled="true"/>
+                <checkbox text="Display Name" selected="true" disabled="true" />
+                <checkbox text="Display Date" selected="true" disabled="true" />
+
+                <hbox> <!-- So the drop-down can be next to the label. -->
+                <label text="Date and Time Format:" verticalAlign="center" disabled="true"></label>
+                <dropdown disabled="true">
+                        <data>
+                            <item text="Default" />
+                            <item text="European" />
+                            <item text="Timeless" />
+                            <item text="EUL" />
+                        </data>
+                    </dropdown>
+                </hbox>
+        </vbox>
+
+        <vbox text="Misc" id="tabMisc">
+            <section-header text="Misc"/>
+                <switch text="Rich Presence Integration"/>
+                <hbox>
+                    <label text="Dark Titlebar" disabled="true"/>
+                    <option-stepper width="100" disabled="true">
+                        <data>
+                                <item text="Disabled" /> <item text="Enabled" /> <item text="Only on System Dark Mode" />
+                        </data>
+                    </option-stepper>
+                </hbox>
+                <checkbox text="Animate Title" selected="true" disabled="true"/>
+                    <checkbox text="Animate Status Text" selected="true" disabled="true"/>
+                    <checkbox text="Anmiate App Fade-In (Windowed Mode Only)" selected="true" disabled="true"/>
+        </vbox>
+
+        <vbox text="Data" id="tabMSData">
+            <section-header text="Minesu Data Management"/>
+                <label text="These options clear your data. Data loss may be irreversable! Proceed with caution!" width="100%"/>
+
+                <button text="Reset Option Data" disabled="true"/>
+                <button text="Reset Saved Games (Only removes the entries, does not delete the games themselves.)" disabled="true"/>
+                <button text="Delete All Minesu Data" disabled="true"/>
+        </vbox>
+
+
+
+    </tabview>
+</vbox>
+
+<!-- Original Ideas:
+Status Text
+	Show Status Text? - [ YES ]
+
+	Show Date in Status Text - [ YES ]
+
+	Date Format: < Month/Day >
+
+	Show Name in Status Text? - [ YES ]
+
+Misc.
+	Show Splash Screen?
+
+	Rich Presence Integration - [ ON ]
+
+	Dark Titlebar - < OFF / ON / Only in Dark Mode >
+
+Data
+	Home Layout: [ LOAD / SAVE ]
+
+	Delete All Data? - < Options Only / Games Only / Everything >
+
+Notice
+
+	All options are bound to change, Especially the data type formts such as [ YES ] or
+< ON / OFF> but I'll have to see the easiest way I can manage that in-engine. Thank you.
+
+
+-->
