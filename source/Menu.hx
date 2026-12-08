@@ -15,7 +15,8 @@ import flixel.FlxSubState;
 
 import GlobalVariables.*;
 
-
+import haxe.ui.core.Component;
+//@:build(haxe.ui.ComponentBuilder.build("assets/data/settings.xml")) // Doing this for the SettingsArea submenu.
 // FlxTween and FlxTimer have been moved to import.hx
 
 class Menu extends FlxState

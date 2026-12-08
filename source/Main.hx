@@ -19,6 +19,8 @@ import haxe.ui.Toolkit;
 
 #end
 
+import haxe.ui.HaxeUIApp;
+
 class Main extends Sprite
 {
 	public function new()

@@ -43,20 +43,8 @@ Tested on:
 ## Building the Software
 Moved to [Compiling.MD](compiling.md)!
 
-## To-Do's :poodle:
-### High Priority
-- [ ] Open app from configuration.
-- [ ] Add proper settings
-### Middle Priority
-- [ ] Segmented Theming
-        - (Themes with multiple segments that can be interchanged. Refer to Cocoon Launcher, Opera GX, or Vivaldi.)
-- [ ] Controller Support
-- [ ] Alphabet View of Games (Brief mind stuff, USB Loader GX)
-### Low Priority
-- [ ] Dark Mode
-- [ ] Icon adjustments per platform and possibly per-theme.
-
-
+## To-Dos :poodle::poodle:
+Moved to [a dedicated file](ToDo.md).
 ## Features Excluded:
     - Scraping from titles 
         - It's just way too complex for my skillset + tools used. But there is a non-zero chance that iiDB may be supported.
